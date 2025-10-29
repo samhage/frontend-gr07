@@ -8,12 +8,9 @@ function Login() {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    if (username && password) {
-      if (username === 'admin') navigate('/admin');
-      else navigate('/professor');
-    } else {
-      alert('Preencha usuário e senha!');
-    }
+    if (!username || !password) return alert('Preencha usuário e senha!');
+    if (username === 'admin') navigate('/admin');
+    else navigate('/professor');
   };
 
   return (
